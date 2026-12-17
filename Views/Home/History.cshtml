@@ -1,0 +1,44 @@
+@model ScanHistoryPage
+@inject IConfiguration Config
+@{
+    ViewData["Title"] = "Scan history";
+    var cloud = Config["Cloudinary:CloudName"];
+}
+<h1>Scan history</h1>
+<dl class="scan-stats" aria-label="Scan totals">
+    <div><dt>Total items</dt><dd>@Model.Total</dd></div>
+    <div><dt>Recyclable</dt><dd>@Model.Recyclable</dd></div>
+    <div><dt>Unsure</dt><dd>@Model.Unsure</dd></div>
+    <div><dt>Not recyclable</dt><dd>@Model.NotRecyclable</dd></div>
+</dl>
+@if (Model.Total == 0) { <p>Your first scan will appear here.</p> }
+<div class="grid">
+@foreach (var scan in Model.Items)
+{
+    <a class="card" data-status="@scan.RecyclingStatus" href="/results/@(scan.Id)?page=@Model.PageNumber">
+        <img loading="lazy" alt="" src="https://res.cloudinary.com/@cloud/image/upload/c_fill,g_auto,w_180,h_180,f_auto,q_auto/@scan.CloudinaryPublicId">
+        <div><strong>@scan.DetectedObject</strong>
+        <div>@scan.RecyclingStatus.Replace('_',' ')</div>
+        <small>@scan.CreatedAt.ToString("dd MMM yyyy · HH:mm") UTC</small></div>
+    </a>
+}
+</div>
+@if (Model.PageCount > 1)
+{
+    var first = Math.Max(1, Model.PageNumber - 2);
+    var last = Math.Min(Model.PageCount, Model.PageNumber + 2);
+    <nav class="pagination" aria-label="Scan history pages">
+        @if (Model.PageNumber > 1)
+        {
+            <a href="/history?page=@(Model.PageNumber - 1)" rel="prev">Previous</a>
+        }
+        @for (var number = first; number <= last; number++)
+        {
+            <a href="/history?page=@number" aria-current="@(number == Model.PageNumber ? "page" : null)">@number</a>
+        }
+        @if (Model.PageNumber < Model.PageCount)
+        {
+            <a href="/history?page=@(Model.PageNumber + 1)" rel="next">Next</a>
+        }
+    </nav>
+}

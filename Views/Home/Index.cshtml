@@ -1,8 +1,17 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
-}
-
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+@model UploadViewModel
+@{ ViewData["Title"] = "Check an item"; }
+<section class="panel scan">
+    <div>
+        <h1>Can I recycle it?</h1>
+        <p>Upload a photo and Sortwise will use AI to identify the item and estimate whether it is recyclable. You can revisit each result in your scan history.</p>
+        <p>Photograph one item in good light. Include the label if you can.</p>
+    </div>
+    <form id="scan" method="post" enctype="multipart/form-data" action="/api/analyse">
+        <label for="image">Choose a photo</label>
+        <input asp-for="Image" type="file" id="image" name="image" accept="image/jpeg,image/png" required>
+        <small>JPEG or PNG · Up to 5 MB</small>
+        <button>Check item →</button>
+        <div role="status"></div>
+    </form>
+</section>
+<script src="~/js/site.js" asp-append-version="true"></script>

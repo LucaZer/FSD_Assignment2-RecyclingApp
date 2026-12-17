@@ -1,0 +1,17 @@
+@model ScanResultViewModel
+@inject IConfiguration Config
+@{
+    ViewData["Title"] = Model.DetectedObject;
+    var cloud = Config["Cloudinary:CloudName"];
+}
+<a href="/history?page=@ViewData["HistoryPage"]">← Scan history</a>
+<section class="panel scan">
+    <img alt="@Model.DetectedObject" src="https://res.cloudinary.com/@cloud/image/upload/c_limit,w_960,f_auto,q_auto/@Model.CloudinaryPublicId">
+    <div>
+        <small>@Model.CreatedAt.ToString("dd MMM yyyy · HH:mm") UTC</small>
+        <h1>@Model.DetectedObject</h1>
+        <strong class="status">@Model.RecyclingStatus.Replace('_',' ')</strong>
+        <p>AI estimate. Check your local collection rules.</p>
+        <a href="/">Check another item →</a>
+    </div>
+</section>
